@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>🎁 Regalo para Papá</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #89f7fe, #66a6ff);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      max-width: 600px;
+      padding: 20px;
+      text-align: center;
+      animation: aparecer 1.5s ease;
+      position: relative;
+      z-index: 2;
+    }
+    @keyframes aparecer {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    h1 {
+      color: #2c3e50;
+    }
+    .btn {
+      margin: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 30px;
+      background: #66a6ff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background: #4a8bd6;
+    }
+    .hidden {
+      display: none;
+    }
+    .confeti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: red;
+      top: -10px;
+      animation: caer 3s linear infinite;
+      z-index: 1;
+    }
+    @keyframes caer {
+      to { transform: translateY(100vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>💙 ¡Feliz día, Papá! 💙</h1>
+    <p>Este regalo es para ti, hecho con mucho cariño.</p>
+    
+    <button class="btn" onclick="mostrarCarta()">📜 Ver Carta</button>
+    <button class="btn" onclick="mostrarCupones()">🎟️ Ver Cupones</button>
+    <button class="btn" onclick="lanzarConfeti()">🎉 Celebrar</button>
+    
+    <div id="carta" class="hidden">
+      <h2>Carta</h2>
+      <p>
+        Querido Papá,<br><br>
+        Gracias por ser mi ejemplo, mi guía y mi héroe.  
+        Siempre me enseñas a nunca rendirme, a luchar por lo que quiero  
+        y a sonreír incluso en los días difíciles.  
+        Tus abrazos, consejos y risas son mi mayor tesoro.  
+        <br><br>
+        Te quiero mucho 💙  
+        <br><br>
+        — Tu hijo  
+      </p>
+    </div>
+
+    <div id="cupones" class="hidden">
+      <h2>🎟️ Talonario de Cupones</h2>
+      <ul style="text-align:left;">
+        <li>🍳 Desayuno preparado por mí</li>
+        <li>🎬 Maratón de pelis juntos</li>
+        <li>😴 Siesta tranquila garantizada</li>
+        <li>😁 Un día sin quejas</li>
+        <li>🛒 Ayudante en tus mandados</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    function mostrarCarta() {
+      document.getElementById("carta").classList.toggle("hidden");
+    }
+    function mostrarCupones() {
+      document.getElementById("cupones").classList.toggle("hidden");
+    }
+    function lanzarConfeti() {
+      for (let i = 0; i < 50; i++) {
+        let confeti = document.createElement("div");
+        confeti.classList.add("confeti");
+        document.body.appendChild(confeti);
+        confeti.style.left = Math.random() * window.innerWidth + "px";
+        confeti.style.background = `hsl(${Math.random()*360},100%,50%)`;
+        confeti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        setTimeout(() => confeti.remove(), 4000);
+      }
+    }
+  </script>
+</body>
+</html>
